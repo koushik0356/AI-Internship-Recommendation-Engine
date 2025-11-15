@@ -1,0 +1,583 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Post a New Internship</h1>
+<form id="internship-form" action="{{ url_for('main.submit_internship') }}" method="POST">
+            <fieldset>
+                <legend>Core Internship Details</legend>
+                <label for="title">Internship Title:</label>
+                <input type="text" id="title" name="title" placeholder="e.g., Accounts Intern" maxlength="25" required>
+
+                <label for="sector">Sector:</label>
+                <select id="sector" name="sector" required>
+                    <option value="">Select Sector</option>
+                    <option>Agriculture and allied</option>
+                    <option>Automotive</option>
+                    <option>Aviation & Defence</option>
+                    <option>Banking and financial Services</option>
+                    <option>Cement & Building Materials</option>
+                    <option>Chemical industry</option>
+                    <option>Consulting Services</option>
+                    <option>Diversified Conglomerates</option>
+                    <option>FMCG</option>
+                    <option>Gems and Jewellery</option>
+                    <option>Health care</option>
+                    <option>Housing</option>
+                    <option>Infrastructure & Construction</option>
+                    <option>IT and Software Development</option>
+                    <option>Leather and products</option>
+                    <option>Manufacturing and industrial</option>
+                    <option>Media/Entertainment/ Education</option>
+                    <option>Metals&Mining</option>
+                    <option>Oil/Gas/Energy</option>
+                    <option>Pharmaceutical</option>
+                    <option>Retail & consumer durables</option>
+                    <option>Sports</option>
+                    <option>Telecom</option>
+                    <option>Textile Manufacturing</option>
+                    <option>Travel and hospitality</option>
+                </select>
+
+<label for="area_field">Area / Field:</label>
+<select id="area_field" name="area_field" required>
+                    <option value="">Select Area/Field</option>
+                    <option>Administration</option>
+                    <option>Business Development</option>
+                    <option>Compliance and Risk Management</option>
+                    <option>Construction Management</option>
+                    <option>Corporate Law</option>
+                    <option>Customer Care/ Service</option>
+                    <option>Distribution</option>
+                    <option>Finance & Accounting</option>
+                    <option>Human resources</option>
+                    <option>information/cybersecurity</option>
+                    <option>information technology</option>
+                    <option>Law</option>
+                    <option>Maintenance</option>
+                    <option>Operations Management</option>
+                    <option>Production/Manufacturing</option>
+                    <option>Public Relations</option>
+                    <option>Purchase/ procurement</option>
+                    <option>Quality control and assurance</option>
+                    <option>Research development/design/product development</option>
+                    <option>sales and marketing</option>
+                </select>
+
+                <label for="openings">Number of Openings:</label>
+                <input type="number" id="openings" name="openings" placeholder="e.g., 5" required>
+
+                <label for="description">Description:</label>
+                <textarea id="description" name="description" placeholder="Provide a general description..." required></textarea>
+                <p class="helper-text">Provide a general description of the internship, including day-to-day responsibilities and what the intern will learn.</p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Location</legend>
+                <label for="state">State / Union Territory:</label>
+                <select id="state" name="state" required>
+                    <option value="">Select State/UT</option>
+                    <option>Andhra Pradesh</option>
+                    <option>Arunachal Pradesh</option>
+                    <option>Assam</option>
+                    <option>Bihar</option>
+                    <option>Chhattisgarh</option>
+                    <option>Goa</option>
+                    <option>Gujarat</option>
+                    <option>Haryana</option>
+                    <option>Himachal Pradesh</option>
+                    <option>Jharkhand</option>
+                    <option>Karnataka</option>
+                    <option>Kerala</option>
+                    <option>Madhya Pradesh</option>
+                    <option>Maharashtra</option>
+                    <option>Manipur</option>
+                    <option>Meghalaya</option>
+                    <option>Mizoram</option>
+                    <option>Nagaland</option>
+                    <option>Odisha</option>
+                    <option>Punjab</option>
+                    <option>Rajasthan</option>
+                    <option>Sikkim</option>
+                    <option>Tamil Nadu</option>
+                    <option>Telangana</option>
+                    <option>Tripura</option>
+                    <option>Uttar Pradesh</option>
+                    <option>Uttarakhand</option>
+                    <option>West Bengal</option>
+                    <option>Andaman and Nicobar Islands</option>
+                    <option>Chandigarh</option>
+                    <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                    <option>Delhi (National Capital Territory)</option>
+                    <option>Jammu and Kashmir</option>
+                    <option>Ladakh</option>
+                    <option>Lakshadweep</option>
+                    <option>Puducherry</option>
+                </select>
+
+                <label for="district">District:</label>
+                <select id="district" name="district" required>
+                    <option value="">Select District</option>
+                </select>
+            </fieldset>
+
+            <fieldset>
+                <legend>Qualification Details</legend>
+                <label for="qualification">Minimum Qualification:</label>
+                <select id="qualification" name="qualification" required>
+                    <option value="">Select Qualification</option>
+                    <option value="10th">10th Pass</option>
+                    <option value="12th">12th Pass</option>
+                    <option value="ITI">ITI</option>
+                    <option value="Diploma">Diploma</option>
+                    <option value="Graduation">Graduation</option>
+                </select>
+
+                <label for="course">Course:</label>
+                <select id="course" name="course">
+                    <option value="">Select Course</option>
+                </select>
+
+                <label for="specialization">Specialization:</label>
+                <select id="specialization" name="specialization">
+                    <option value="">Select Specialization</option>
+                </select>
+
+                <div id="score_requirements_list"></div>
+
+                <button type="button" onclick="addScoreRequirement()">+ Add Score Requirement</button>
+                <small style="display: block; margin-top: 5px; color: #777; font-size: 0.9em;">Add multiple score requirements as needed. At least one course selection is required if specialization is chosen.</small>
+            </fieldset>
+
+            <fieldset>
+                <legend>Required Skills (Must Have)</legend>
+                <label for="required_skill_input">Add Required Skill:</label>
+                <div>
+                    <input type="text" id="required_skill_input" placeholder="e.g., Python">
+                    <button type="button" onclick="addSkill('required')">Add Skill</button>
+                </div>
+                <div id="required_skill_list" class="skill-list-area">
+                </div>
+                <input type="hidden" id="required_skills_hidden" name="required_skills">
+                <small>Add all mandatory skills one by one. These are essential for the role.</small>
+            </fieldset>
+
+            <fieldset>
+                <legend>Preferred Skills (Good to Have)</legend>
+                <label for="preferred_skill_input">Add Preferred Skill:</label>
+                <div>
+                    <input type="text" id="preferred_skill_input" placeholder="e.g., Teamwork">
+                    <button type="button" onclick="addSkill('preferred')">Add Skill</button>
+                </div>
+                <div id="preferred_skill_list" class="skill-list-area">
+                </div>
+                <input type="hidden" id="preferred_skills_hidden" name="preferred_skills">
+                <small>Add any preferred or nice-to-have skills one by one.</small>
+            </fieldset>
+
+            <fieldset>
+                <legend>Special Requirements</legend>
+
+                <div id="other_requirements_interface">
+                    <label for="requirement_input">Add Special Requirement:</label>
+                    <div>
+                        <input type="text" id="requirement_input" placeholder="Enter one requirement (e.g., Must have two-wheeler license)">
+                        <button type="button" onclick="addRequirement()">Add Requirement</button>
+                    </div>
+                    <div id="requirement_list" class="skill-list-area"></div>
+                    <input type="hidden" id="special_requirements_hidden" name="special_requirements">
+                    <small>Add specific requirements one by one. These are mandatory conditions not covered above.</small>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="btn">Post Internship</button>
+
+<script>
+        // Comprehensive course and specialization mappings based on Indian education system
+        const courseMapping = {
+            "10th": ["Not Applicable"],
+            "12th": ["Science", "Commerce", "Arts / Humanities"],
+            "ITI": ["ITI Fitter", "ITI Electrician", "ITI Welder", "ITI COPA (Computer Operator and Programming Assistant)", "ITI Plumber", "ITI Mechanic (Motor Vehicle)"],
+            "Diploma": ["Diploma in Computer Engineering", "Diploma in Mechanical Engineering", "Diploma in Civil Engineering", "Diploma in Electrical Engineering", "Diploma in Hotel Management", "Diploma in Pharmacy (D.Pharm)"],
+            "Graduation": [
+                // Engineering & Technology
+                "Computer Science Engineering", "Information Technology", "Mechanical Engineering", "Electronics & Communication Engineering", "Civil Engineering", "Electrical Engineering",
+                // Computer Applications & Science
+                "BCA (Bachelor of Computer Applications)", "B.Sc. Computer Science", "B.Sc. Physics", "B.Sc. Chemistry",
+                // Commerce & Business
+                "B.Com (Bachelor of Commerce)", "BBA (Bachelor of Business Administration)",
+                // Arts & Humanities
+                "B.A. English Literature", "B.A. History", "B.A. Economics", "B.A. Political Science"
+            ]
+        };
+
+        const specializationMapping = {
+            "Computer Science Engineering": ["Artificial Intelligence & Machine Learning", "Data Science", "Cybersecurity", "Cloud Computing", "General", "None"],
+            "Information Technology": ["Network Security", "Web Development", "General", "None"],
+            "Mechanical Engineering": ["Automobile Engineering", "Robotics & Automation", "Thermal Engineering", "Industrial Engineering", "General", "None"],
+            "Electronics & Communication Engineering": ["VLSI Design", "Embedded Systems", "Signal Processing", "General", "None"],
+            "Civil Engineering": ["Structural Engineering", "Transportation Engineering", "Environmental Engineering", "General", "None"],
+            "Electrical Engineering": ["Power Systems", "Control Systems", "General", "None"],
+            "BCA (Bachelor of Computer Applications)": ["Web Development", "Mobile App Development", "Database Management", "General", "None"],
+            "B.Sc. Computer Science": ["Data Analytics", "Software Engineering", "General", "None"],
+            "B.Sc. Physics": ["Astrophysics", "Quantum Mechanics", "Electronics", "General", "None"],
+            "B.Sc. Chemistry": ["Organic Chemistry", "Inorganic Chemistry", "Pharmaceutical Chemistry", "General", "None"],
+            "B.Com (Bachelor of Commerce)": ["Taxation", "Auditing and Assurance", "E-Commerce", "Finance", "General", "None"],
+            "BBA (Bachelor of Business Administration)": ["Finance", "Marketing", "Human Resource Management", "International Business", "General", "None"],
+            "B.A. English Literature": ["General", "None"],
+            "B.A. History": ["General", "None"],
+            "B.A. Economics": ["General", "None"],
+            "B.A. Political Science": ["General", "None"],
+            "ITI Fitter": ["General"],
+            "ITI Electrician": ["General"],
+            "ITI Welder": ["General"],
+            "ITI COPA (Computer Operator and Programming Assistant)": ["General"],
+            "ITI Plumber": ["General"],
+            "ITI Mechanic (Motor Vehicle)": ["General"],
+            "Diploma in Computer Engineering": ["General", "None"],
+            "Diploma in Mechanical Engineering": ["General", "None"],
+            "Diploma in Civil Engineering": ["General", "None"],
+            "Diploma in Electrical Engineering": ["General", "None"],
+            "Diploma in Hotel Management": ["Food Production", "Front Office", "Housekeeping", "None"],
+            "Diploma in Pharmacy (D.Pharm)": ["General", "None"],
+            "Science": ["None"],
+            "Commerce": ["None"],
+            "Arts / Humanities": ["None"],
+            "Not Applicable": ["Not Applicable"]
+        };
+
+        // Comprehensive State->District mapping (based on latest administrative divisions)
+        const districtMapping = {
+            "Andaman and Nicobar Islands": ["Nicobar", "North and Middle Andaman", "South Andaman"],
+            "Andhra Pradesh": ["Alluri Sitharama Raju", "Anakapalli", "Anantapur", "Annamayya", "Bapatla", "Chittoor", "East Godavari", "Eluru", "Guntur", "Kakinada", "Konaseema", "Krishna", "Kurnool", "Nandyal", "NTR", "Palnadu", "Parvathipuram Manyam", "Prakasam", "Sri Potti Sriramulu Nellore", "Sri Sathya Sai", "Srikakulam", "Tirupati", "Visakhapatnam", "Vizianagaram", "West Godavari", "YSR"],
+            "Arunachal Pradesh": ["Anjaw", "Changlang", "Dibang Valley", "East Kameng", "East Siang", "Kamle", "Kra Daadi", "Kurung Kumey", "Lepa-Rada", "Lohit", "Longding", "Lower Dibang Valley", "Lower Siang", "Lower Subansiri", "Namsai", "Pakke-Kessang", "Papum Pare", "Shi-Yomi", "Siang", "Tawang", "Tirap", "Upper Siang", "Upper Subansiri", "West Kameng", "West Siang"],
+            "Assam": ["Bajali", "Baksa", "Barpeta", "Biswanath", "Bongaigaon", "Cachar", "Charaideo", "Chirang", "Darrang", "Dhemaji", "Dhubri", "Dibrugarh", "Dima Hasao", "Goalpara", "Golaghat", "Hailakandi", "Hojai", "Jorhat", "Kamrup", "Kamrup Metropolitan", "Karbi Anglong", "Karimganj", "Kokrajhar", "Lakhimpur", "Majuli", "Morigaon", "Nagaon", "Nalbari", "Sivasagar", "Sonitpur", "South Salmara-Mankachar", "Tamulpur", "Tinsukia", "Udalguri", "West Karbi Anglong"],
+            "Bihar": ["Araria", "Arwal", "Aurangabad", "Banka", "Begusarai", "Bhagalpur", "Bhojpur", "Buxar", "Darbhanga", "East Champaran (Motihari)", "Gaya", "Gopalganj", "Jamui", "Jehanabad", "Kaimur (Bhabua)", "Katihar", "Khagaria", "Kishanganj", "Lakhisarai", "Madhepura", "Madhubani", "Munger (Monghyr)", "Muzaffarpur", "Nalanda", "Nawada", "Patna", "Purnia (Purnea)", "Rohtas", "Saharsa", "Samastipur", "Saran", "Sheikhpura", "Sheohar", "Sitamarhi", "Siwan", "Supaul", "Vaishali", "West Champaran"],
+            "Chandigarh": ["Chandigarh"],
+            "Chhattisgarh": ["Balod", "Baloda Bazar", "Balrampur", "Bastar", "Bemetara", "Bijapur", "Bilaspur", "Dantewada (South Bastar)", "Dhamtari", "Durg", "Gariaband", "Gaurela-Pendra-Marwahi", "Janjgir-Champa", "Jashpur", "Kabirdham (Kawardha)", "Kanker (North Bastar)", "Khairagarh-Chhuikhadan-Gandai", "Kondagaon", "Korba", "Koriya", "Mahasamund", "Manendragarh-Chirmiri-Bharatpur", "Mohla-Manpur-Ambagarh Chowki", "Mungeli", "Narayanpur", "Raigarh", "Raipur", "Rajnandgaon", "Sakti", "Sarangarh-Bilaigarh", "Sukma", "Surajpur", "Surguja"],
+            "Dadra and Nagar Haveli and Daman and Diu": ["Daman", "Diu", "Dadra and Nagar Haveli"],
+            "Delhi (National Capital Territory)": ["Central Delhi", "East Delhi", "New Delhi", "North Delhi", "North East Delhi", "North West Delhi", "Shahdara", "South Delhi", "South East Delhi", "South West Delhi", "West Delhi"],
+            "Goa": ["North Goa", "South Goa"],
+            "Gujarat": ["Ahmedabad", "Amreli", "Anand", "Aravalli", "Banaskantha (Palanpur)", "Bharuch", "Bhavnagar", "Botad", "Chhota Udepur", "Dahod", "Dang (Ahwa)", "Devbhoomi Dwarka", "Gandhinagar", "Gir Somnath", "Jamnagar", "Junagadh", "Kheda (Nadiad)", "Kutch", "Mahisagar", "Mehsana", "Morbi", "Narmada (Rajpipla)", "Navsari", "Panchmahal (Godhra)", "Patan", "Porbandar", "Rajkot", "Sabarkantha (Himmatnagar)", "Surat", "Surendranagar", "Tapi (Vyara)", "Vadodara", "Valsad"],
+            "Haryana": ["Ambala", "Bhiwani", "Charkhi Dadri", "Faridabad", "Fatehabad", "Gurugram (Gurgaon)", "Hisar", "Jhajjar", "Jind", "Kaithal", "Karnal", "Kurukshetra", "Mahendragarh", "Nuh", "Palwal", "Panchkula", "Panipat", "Rewari", "Rohtak", "Sirsa", "Sonipat", "Yamunanagar"],
+            "Himachal Pradesh": ["Bilaspur", "Chamba", "Hamirpur", "Kangra", "Kinnaur", "Kullu", "Lahaul & Spiti", "Mandi", "Shimla", "Sirmaur (Sirmour)", "Solan", "Una"],
+            "Jammu and Kashmir": ["Anantnag", "Bandipora", "Baramulla", "Budgam", "Doda", "Ganderbal", "Jammu", "Kathua", "Kishtwar", "Kulgam", "Kupwara", "Poonch", "Pulwama", "Rajouri", "Ramban", "Reasi", "Samba", "Shopian", "Srinagar", "Udhampur"],
+            "Jharkhand": ["Bokaro", "Chatra", "Deoghar", "Dhanbad", "Dumka", "East Singhbhum", "Garhwa", "Giridih", "Godda", "Gumla", "Hazaribag", "Jamtara", "Khunti", "Koderma", "Latehar", "Lohardaga", "Pakur", "Palamu", "Ramgarh", "Ranchi", "Sahebganj", "Seraikela-Kharsawan", "Simdega", "West Singhbhum"],
+            "Karnataka": ["Bagalkot", "Ballari (Bellary)", "Belagavi (Belgaum)", "Bengaluru (Bangalore) Rural", "Bengaluru (Bangalore) Urban", "Bidar", "Chamarajanagar", "Chikkaballapur", "Chikkamagaluru (Chikmagalur)", "Chitradurga", "Dakshina Kannada", "Davangere", "Dharwad", "Gadag", "Hassan", "Haveri", "Kalaburagi (Gulbarga)", "Kodagu", "Kolar", "Koppal", "Mandya", "Mysuru (Mysore)", "Raichur", "Ramanagara", "Shivamogga (Shimoga)", "Tumakuru (Tumkur)", "Udupi", "Uttara Kannada (Karwar)", "Vijayapura (Bijapur)", "Vijayanagara", "Yadgir"],
+            "Kerala": ["Alappuzha", "Ernakulam", "Idukki", "Kannur", "Kasaragod", "Kollam", "Kottayam", "Kozhikode", "Malappuram", "Palakkad", "Pathanamthitta", "Thiruvananthapuram", "Thrissur", "Wayanad"],
+            "Ladakh": ["Kargil", "Leh"],
+            "Lakshadweep": ["Lakshadweep"],
+            "Madhya Pradesh": ["Agar Malwa", "Alirajpur", "Anuppur", "Ashoknagar", "Balaghat", "Barwani", "Betul", "Bhind", "Bhopal", "Burhanpur", "Chhatarpur", "Chhindwara", "Damoh", "Datia", "Dewas", "Dhar", "Dindori", "Guna", "Gwalior", "Harda", "Indore", "Jabalpur", "Jhabua", "Katni", "Khandwa", "Khargone", "Mandla", "Mandsaur", "Morena", "Narmadapuram", "Narsinghpur", "Neemuch", "Niwari", "Panna", "Raisen", "Rajgarh", "Ratlam", "Rewa", "Sagar", "Satna", "Sehore", "Seoni", "Shahdol", "Shajapur", "Sheopur", "Shivpuri", "Sidhi", "Singrauli", "Tikamgarh", "Ujjain", "Umaria", "Vidisha"],
+            "Maharashtra": ["Ahmednagar", "Akola", "Amravati", "Aurangabad (Chhatrapati Sambhaji Nagar)", "Beed", "Bhandara", "Buldhana", "Chandrapur", "Dhule", "Gadchiroli", "Gondia", "Hingoli", "Jalgaon", "Jalna", "Kolhapur", "Latur", "Mumbai City", "Mumbai Suburban", "Nagpur", "Nanded", "Nandurbar", "Nashik", "Osmanabad (Dharashiv)", "Palghar", "Parbhani", "Pune", "Raigad", "Ratnagiri", "Sangli", "Satara", "Sindhudurg", "Solapur", "Thane", "Wardha", "Washim", "Yavatmal"],
+            "Manipur": ["Bishnupur", "Chandel", "Churachandpur", "Imphal East", "Imphal West", "Jiribam", "Kakching", "Kamjong", "Kangpokpi", "Noney", "Pherzawl", "Senapati", "Tamenglong", "Tengnoupal", "Thoubal", "Ukhrul"],
+            "Meghalaya": ["East Garo Hills", "East Jaintia Hills", "East Khasi Hills", "Eastern West Khasi Hills", "North Garo Hills", "Ri-Bhoi", "South Garo Hills", "South West Garo Hills", "South West Khasi Hills", "West Garo Hills", "West Jaintia Hills", "West Khasi Hills"],
+            "Mizoram": ["Aizawl", "Champhai", "Hnahthial", "Khawzawl", "Kolasib", "Lawngtlai", "Lunglei", "Mamit", "Saiha", "Saitual", "Serchhip"],
+            "Nagaland": ["Chümoukedima", "Dimapur", "Kiphire", "Kohima", "Longleng", "Mokokchung", "Mon", "Niuland", "Noklak", "Peren", "Phek", "Shamator", "Tseminyü", "Tuensang", "Wokha", "Zunheboto"],
+            "Odisha": ["Angul", "Balangir", "Balasore", "Bargarh", "Bhadrak", "Boudh", "Cuttack", "Deogarh", "Dhenkanal", "Gajapati", "Ganjam", "Jagatsinghpur", "Jajpur", "Jharsuguda", "Kalahandi", "Kandhamal", "Kendrapara", "Kendujhar (Keonjhar)", "Khordha", "Koraput", "Malkangiri", "Mayurbhanj", "Nabarangpur", "Nayagarh", "Nuapada", "Puri", "Rayagada", "Sambalpur", "Sonepur", "Sundargarh"],
+            "Puducherry": ["Karaikal", "Mahe", "Puducherry", "Yanam"],
+            "Punjab": ["Amritsar", "Barnala", "Bathinda", "Faridkot", "Fatehgarh Sahib", "Fazilka", "Ferozepur", "Gurdaspur", "Hoshiarpur", "Jalandhar", "Kapurthala", "Ludhiana", "Malerkotla", "Mansa", "Moga", "Muktsar", "Pathankot", "Patiala", "Rupnagar (Ropar)", "Sahibzada Ajit Singh Nagar (Mohali)", "Sangrur", "Shaheed Bhagat Singh Nagar (Nawanshahr)", "Sri Muktsar Sahib", "Tarn Taran"],
+            "Rajasthan": ["Ajmer", "Alwar", "Banswara", "Baran", "Barmer", "Bharatpur", "Bhilwara", "Bikaner", "Bundi", "Chittorgarh", "Churu", "Dausa", "Dholpur", "Dungarpur", "Hanumangarh", "Jaipur", "Jaisalmer", "Jalore", "Jhalawar", "Jhunjhunu", "Jodhpur", "Karauli", "Kota", "Nagaur", "Pali", "Pratapgarh", "Rajsamand", "Sawai Madhopur", "Sikar", "Sirohi", "Sri Ganganagar", "Tonk", "Udaipur"],
+            "Sikkim": ["Gangtok", "Gyalshing", "Mangan", "Namchi", "Pakyong", "Soreng"],
+            "Tamil Nadu": ["Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore", "Dharmapuri", "Dindigul", "Erode", "Kallakurichi", "Kanchipuram", "Kanyakumari", "Karur", "Krishnagiri", "Madurai", "Mayiladuthurai", "Nagapattinam", "Namakkal", "Nilgiris", "Perambalur", "Pudukkottai", "Ramanathapuram", "Ranipet", "Salem", "Sivaganga", "Tenkasi", "Thanjavur", "Theni", "Thoothukudi (Tuticorin)", "Tiruchirappalli (Trichy)", "Tirunelveli", "Tirupathur", "Tiruppur", "Tiruvallur", "Tiruvannamalai", "Tiruvarur", "Vellore", "Viluppuram", "Virudhunagar"],
+            "Telangana": ["Adilabad", "Bhadradri Kothagudem", "Hanumakonda", "Hyderabad", "Jagtial", "Jangaon", "Jayashankar Bhupalpally", "Jogulamba Gadwal", "Kamareddy", "Karimnagar", "Khammam", "Komaram Bheem Asifabad", "Mahabubabad", "Mahabubnagar", "Mancherial", "Medak", "Medchal–Malkajgiri", "Mulugu", "Nagarkurnool", "Nalgonda", "Narayanpet", "Nirmal", "Nizamabad", "Peddapalli", "Rajanna Sircilla", "Rangareddy", "Sangareddy", "Siddipet", "Suryapet", "Vikarabad", "Wanaparthy", "Warangal", "Yadadri Bhuvanagiri"],
+            "Tripura": ["Dhalai", "Gomati", "Khowai", "North Tripura", "Sepahijala", "South Tripura", "Unakoti", "West Tripura"],
+            "Uttar Pradesh": ["Agra", "Aligarh", "Ambedkar Nagar", "Amethi (Chatrapati Sahuji Mahraj Nagar)", "Amroha (J.P. Nagar)", "Auraiya", "Ayodhya (Faizabad)", "Azamgarh", "Baghpat", "Bahraich", "Ballia", "Balrampur", "Banda", "Barabanki", "Bareilly", "Basti", "Bijnor", "Budaun", "Bulandshahr", "Chandauli", "Chitrakoot", "Deoria", "Etah", "Etawah", "Farrukhabad", "Fatehpur", "Firozabad", "Gautam Buddh Nagar", "Ghaziabad", "Ghazipur", "Gonda", "Gorakhpur", "Hamirpur", "Hapur (Panchsheel Nagar)", "Hardoi", "Hathras (Mahamaya Nagar)", "Jalaun", "Jaunpur", "Jhansi", "Kannauj", "Kanpur Dehat", "Kanpur Nagar", "Kasganj (Kanshiram Nagar)", "Kaushambi", "Kheri", "Kushinagar (Padrauna)", "Lalitpur", "Lucknow", "Maharajganj", "Mahoba", "Mainpuri", "Mathura", "Mau", "Meerut", "Mirzapur", "Moradabad", "Muzaffarnagar", "Pilibhit", "Pratapgarh", "Prayagraj (Allahabad)", "Raebareli", "Rampur", "Saharanpur", "Sambhal (Bhim Nagar)", "Sant Kabir Nagar", "Shahjahanpur", "Shamli", "Shravasti", "Siddharthnagar", "Sitapur", "Sonbhadra", "Sultanpur", "Unnao", "Varanasi"],
+            "Uttarakhand": ["Almora", "Bageshwar", "Chamoli", "Champawat", "Dehradun", "Haridwar", "Nainital", "Pauri Garhwal", "Pithoragarh", "Rudraprayag", "Tehri Garhwal", "Udham Singh Nagar", "Uttarkashi"],
+            "West Bengal": ["Alipurduar", "Bankura", "Birbhum", "Cooch Behar", "Dakshin Dinajpur (South Dinajpur)", "Darjeeling", "Hooghly", "Howrah", "Jalpaiguri", "Jhargram", "Kalimpong", "Kolkata", "Malda", "Murshidabad", "Nadia", "North 24 Parganas", "Paschim Medinipur (West Medinipur)", "Paschim (West) Bardhaman", "Purba Medinipur (East Medinipur)", "Purba (East) Bardhaman", "Purulia", "South 24 Parganas", "Uttar Dinajpur (North Dinajpur)"]
+        };
+
+        // Score requirement management
+        let scoreRequirementCounter = 0;
+
+        function addScoreRequirement() {
+            const listDiv = document.getElementById('score_requirements_list');
+            const itemId = `score_req_${scoreRequirementCounter}`;
+            const itemDiv = document.createElement('div');
+            itemDiv.id = itemId;
+            itemDiv.className = 'score-requirement-item';
+            itemDiv.innerHTML = `
+                <div>
+                    <label for="score_qual_level_${scoreRequirementCounter}">Qualification Level:</label>
+                    <select id="score_qual_level_${scoreRequirementCounter}" name="score_qual_level[]" required>
+                        <option value="10th">10th</option>
+                        <option value="12th">12th</option>
+                        <option value="diploma">Diploma</option>
+                        <option value="graduation">Graduation</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="score_type_${scoreRequirementCounter}">Score Type:</label>
+                    <select id="score_type_${scoreRequirementCounter}" name="score_type[]" onchange="validateScore(${scoreRequirementCounter})" required>
+                        <option value="percentage">Percentage</option>
+                        <option value="cgpa">CGPA</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="score_value_${scoreRequirementCounter}">Minimum Value:</label>
+                    <input type="number" id="score_value_${scoreRequirementCounter}" name="score_value[]" step="0.01" min="0" oninput="validateScore(${scoreRequirementCounter})" onkeypress="restrictInput(event)" required>
+                </div>
+                <button type="button" onclick="removeScoreRequirement(${scoreRequirementCounter})">Remove</button>
+                <div id="error_${scoreRequirementCounter}" class="error-message hidden"></div>
+            `;
+            listDiv.appendChild(itemDiv);
+            scoreRequirementCounter++;
+        }
+
+        function removeScoreRequirement(index) {
+            const itemDiv = document.getElementById(`score_req_${index}`);
+            if (itemDiv) {
+                itemDiv.remove();
+            }
+        }
+
+        function validateScore(index) {
+            const typeSelect = document.getElementById(`score_type_${index}`);
+            const valueInput = document.getElementById(`score_value_${index}`);
+            const errorDiv = document.getElementById(`error_${index}`);
+            const scoreType = typeSelect.value;
+            const scoreValue = parseFloat(valueInput.value);
+
+            // Set max attribute based on type
+            if (scoreType === 'percentage') {
+                valueInput.max = 100;
+            } else if (scoreType === 'cgpa') {
+                valueInput.max = 10;
+            }
+
+            // Clear previous error
+            errorDiv.classList.add('hidden');
+            errorDiv.textContent = '';
+            valueInput.setCustomValidity('');
+
+            if (!scoreValue && scoreValue !== 0) {
+                return; // Allow empty for now
+            }
+
+            let errorMessage = '';
+            if (scoreType === 'percentage') {
+                if (scoreValue < 0 || scoreValue > 100) {
+                    errorMessage = 'Percentage must be between 0 and 100';
+                }
+            } else if (scoreType === 'cgpa') {
+                if (scoreValue < 0 || scoreValue > 10) {
+                    errorMessage = 'CGPA must be between 0 and 10';
+                }
+            }
+
+            if (errorMessage) {
+                errorDiv.textContent = errorMessage;
+                errorDiv.classList.remove('hidden');
+                valueInput.setCustomValidity(errorMessage);
+            }
+        }
+
+        function restrictInput(event) {
+            const allowedChars = /[0-9.]/;
+            const key = event.key;
+            if (!allowedChars.test(key) && key !== 'Backspace' && key !== 'Delete' && key !== 'Tab' && key !== 'Enter') {
+                event.preventDefault();
+                return false;
+            }
+        }
+
+        // Skill management
+        const requiredSkills = [];
+        const preferredSkills = [];
+
+        function addSkill(type) {
+            const inputId = type + '_skill_input';
+            const listId = type + '_skill_list';
+            const hiddenId = type + '_skills_hidden';
+
+            const input = document.getElementById(inputId);
+            const skill = input.value.trim();
+
+            if (!skill) {
+                alert('Please enter a skill');
+                return;
+            }
+
+            const skillArray = type === 'required' ? requiredSkills : preferredSkills;
+
+            if (skillArray.includes(skill)) {
+                alert('This skill is already added');
+                return;
+            }
+
+            skillArray.push(skill);
+
+            // Create skill tag
+            const listDiv = document.getElementById(listId);
+            const skillTag = document.createElement('div');
+            skillTag.className = 'skill-tag' + (type === 'preferred' ? ' preferred' : '');
+            skillTag.innerHTML = `
+                <span>${skill}</span>
+                <button type="button" onclick="removeSkill('${type}', '${skill}')">×</button>
+            `;
+            listDiv.appendChild(skillTag);
+
+            // Update hidden input
+            document.getElementById(hiddenId).value = skillArray.join(', ');
+
+            // Clear input
+            input.value = '';
+        }
+
+        function removeSkill(type, skill) {
+            const skillArray = type === 'required' ? requiredSkills : preferredSkills;
+            const index = skillArray.indexOf(skill);
+
+            if (index > -1) {
+                skillArray.splice(index, 1);
+            }
+
+            // Update hidden input
+            const hiddenId = type + '_skills_hidden';
+            document.getElementById(hiddenId).value = skillArray.join(', ');
+
+            // Refresh display
+            const listId = type + '_skill_list';
+            const listDiv = document.getElementById(listId);
+            listDiv.innerHTML = '';
+
+            skillArray.forEach(s => {
+                const skillTag = document.createElement('div');
+                skillTag.className = 'skill-tag' + (type === 'preferred' ? ' preferred' : '');
+                skillTag.innerHTML = `
+                    <span>${s}</span>
+                    <button type="button" onclick="removeSkill('${type}', '${s}')">×</button>
+                `;
+                listDiv.appendChild(skillTag);
+            });
+        }
+
+
+
+        // Requirement management
+        const specialRequirements = [];
+
+        function addRequirement() {
+            const input = document.getElementById('requirement_input');
+            const requirement = input.value.trim();
+
+            if (!requirement) {
+                alert('Please enter a requirement');
+                return;
+            }
+
+            if (specialRequirements.includes(requirement)) {
+                alert('This requirement is already added');
+                return;
+            }
+
+            specialRequirements.push(requirement);
+
+            // Create requirement tag
+            const listDiv = document.getElementById('requirement_list');
+            const reqTag = document.createElement('div');
+            reqTag.className = 'facility-tag';
+            reqTag.innerHTML = `
+                <span>${requirement}</span>
+                <button type="button" onclick="removeRequirement('${requirement}')">×</button>
+            `;
+            listDiv.appendChild(reqTag);
+
+            // Update hidden input
+            document.getElementById('special_requirements_hidden').value = specialRequirements.join('\n');
+
+            // Clear input
+            input.value = '';
+        }
+
+        function removeRequirement(req) {
+            const index = specialRequirements.indexOf(req);
+            if (index > -1) {
+                specialRequirements.splice(index, 1);
+            }
+
+            // Update hidden input
+            document.getElementById('special_requirements_hidden').value = specialRequirements.join('\n');
+
+            // Refresh display
+            const listDiv = document.getElementById('requirement_list');
+            listDiv.innerHTML = '';
+
+            specialRequirements.forEach(r => {
+                const reqTag = document.createElement('div');
+                reqTag.className = 'facility-tag';
+                reqTag.innerHTML = `
+                    <span>${r}</span>
+                    <button type="button" onclick="removeRequirement('${r}')">×</button>
+                `;
+                listDiv.appendChild(reqTag);
+            });
+        }
+
+
+        // *** FIX: Wrap all event listeners in DOMContentLoaded ***
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // Allow Enter key to add skills
+            document.getElementById('required_skill_input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addSkill('required');
+                }
+            });
+
+            document.getElementById('preferred_skill_input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addSkill('preferred');
+                }
+            });
+
+            // Dynamic dropdown logic
+            document.getElementById('state').addEventListener('change', function() {
+                const state = this.value;
+                const districtSelect = document.getElementById('district');
+                districtSelect.innerHTML = '<option value="">Select District</option>';
+                
+                // Check if the selected state is valid and exists in the mapping
+                if (state && districtMapping[state]) {
+                    districtMapping[state].forEach(district => {
+                        // Use the district name for both the value and the text
+                        districtSelect.innerHTML += `<option value="${district}">${district}</option>`;
+                    });
+                }
+            });
+
+            document.getElementById('qualification').addEventListener('change', function() {
+                const qual = this.value;
+                const courseSelect = document.getElementById('course');
+                courseSelect.innerHTML = '<option value="">Select Course</option>';
+
+                if (qual && courseMapping[qual]) {
+                    courseMapping[qual].forEach(course => {
+                        // *** FIX: Use the course name itself as the value for simplicity ***
+                        // This makes the specialization lookup much easier
+                        courseSelect.innerHTML += `<option value="${course}">${course}</option>`;
+                    });
+                }
+                // Reset specialization
+                document.getElementById('specialization').innerHTML = '<option value="">Select Specialization</option>';
+            });
+
+            document.getElementById('course').addEventListener('change', function() {
+                // *** FIX: The value is now the full course name, no complex mapping needed ***
+                const course = this.value;
+                const specSelect = document.getElementById('specialization');
+                specSelect.innerHTML = '<option value="">Select Specialization</option>';
+               
+                if (course && specializationMapping[course]) {
+                    specializationMapping[course].forEach(spec => {
+                        specSelect.innerHTML += `<option value="${spec}">${spec}</option>`;
+                    });
+                } else if (course) {
+                    // Handle courses that have no defined specializations (e.g., "None")
+                    specSelect.innerHTML += '<option value="None">None</option>';
+                }
+            });
+
+        }); // *** END of DOMContentLoaded wrapper ***
+    </script>
+{% endblock %}

@@ -1,0 +1,1039 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Create Your Candidate Profile</h1>
+<p>Fill out your details clearly. This information will be used to match you with the best internship opportunities.</p>
+
+<!-- Progress Bar -->
+<div class="progress-bar">
+    <div class="step active" data-step="1">
+        <span class="step-number">1</span>
+        <span class="step-label">Personal</span>
+    </div>
+    <div class="step" data-step="2">
+        <span class="step-number">2</span>
+        <span class="step-label">Contact</span>
+    </div>
+    <div class="step" data-step="3">
+        <span class="step-number">3</span>
+        <span class="step-label">Education</span>
+    </div>
+    <div class="step" data-step="4">
+        <span class="step-number">4</span>
+        <span class="step-label">Skills & Details</span>
+    </div>
+</div>
+
+<form id="profile-form" method="POST" action="{{ url_for('main.create_profile_submit') }}" enctype="multipart/form-data">
+    <div class="form-steps">
+
+        <!-- Step 1: Personal Details -->
+        <div class="form-step" data-step="1">
+            <fieldset>
+                <legend>Personal Details</legend>
+                <label for="first_name">First Name:</label>
+                <input type="text" id="first_name" name="first_name" required>
+
+                <label for="last_name">Last Name:</label>
+                <input type="text" id="last_name" name="last_name" required>
+
+                <label for="date_of_birth">Date of Birth:</label>
+                <input type="date" id="date_of_birth" name="date_of_birth" required onkeypress="restrictDateInput(event)">
+
+                <label for="gender">Gender:</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="father_first_name">Father/Mother/Guardian First Name:</label>
+                <input type="text" id="father_first_name" name="father_first_name" required>
+
+                <label for="father_last_name">Father/Mother/Guardian Last Name:</label>
+                <input type="text" id="father_last_name" name="father_last_name" required>
+
+                <label for="category">Category:</label>
+                <div>
+                    <label><input type="radio" name="category" value="General" required> General</label>
+                    <label><input type="radio" name="category" value="OBC" required> OBC</label>
+                    <label><input type="radio" name="category" value="SC" required> SC</label>
+                    <label><input type="radio" name="category" value="ST" required> ST</label>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Permanent Address</legend>
+                <label for="perm_address_line1">Address Line 1:</label>
+                <input type="text" id="perm_address_line1" name="perm_address_line1" required>
+
+                <label for="perm_address_line2">Address Line 2:</label>
+                <input type="text" id="perm_address_line2" name="perm_address_line2">
+
+                <label for="perm_state">State / Union Territory:</label>
+                <select id="perm_state" name="perm_state" required>
+                    <option value="">Select State/UT</option>
+                    <option>Andhra Pradesh</option>
+                    <option>Arunachal Pradesh</option>
+                    <option>Assam</option>
+                    <option>Bihar</option>
+                    <option>Chhattisgarh</option>
+                    <option>Goa</option>
+                    <option>Gujarat</option>
+                    <option>Haryana</option>
+                    <option>Himachal Pradesh</option>
+                    <option>Jharkhand</option>
+                    <option>Karnataka</option>
+                    <option>Kerala</option>
+                    <option>Madhya Pradesh</option>
+                    <option>Maharashtra</option>
+                    <option>Manipur</option>
+                    <option>Meghalaya</option>
+                    <option>Mizoram</option>
+                    <option>Nagaland</option>
+                    <option>Odisha</option>
+                    <option>Punjab</option>
+                    <option>Rajasthan</option>
+                    <option>Sikkim</option>
+                    <option>Tamil Nadu</option>
+                    <option>Telangana</option>
+                    <option>Tripura</option>
+                    <option>Uttar Pradesh</option>
+                    <option>Uttarakhand</option>
+                    <option>West Bengal</option>
+                    <option>Andaman and Nicobar Islands</option>
+                    <option>Chandigarh</option>
+                    <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                    <option>Delhi (National Capital Territory)</option>
+                    <option>Jammu and Kashmir</option>
+                    <option>Ladakh</option>
+                    <option>Lakshadweep</option>
+                    <option>Puducherry</option>
+                </select>
+
+                <label for="perm_district">District:</label>
+                <select id="perm_district" name="perm_district" required>
+                    <option value="">Select District</option>
+                </select>
+
+                <label for="perm_pincode">Pincode:</label>
+                <input type="text" id="perm_pincode" name="perm_pincode" pattern="[0-9]{6}" maxlength="6" required onkeypress="restrictToNumbers(event)">
+            </fieldset>
+
+            <fieldset>
+                <legend>Current Address</legend>
+                <label for="same_address">
+                    <input type="checkbox" id="same_address" name="same_address" onchange="copyPermanentAddress()">
+                    Same as Permanent Address
+                </label>
+
+                <label for="curr_address_line1">Address Line 1:</label>
+                <input type="text" id="curr_address_line1" name="curr_address_line1" required>
+
+                <label for="curr_address_line2">Address Line 2:</label>
+                <input type="text" id="curr_address_line2" name="curr_address_line2">
+
+                <label for="curr_state">State / Union Territory:</label>
+                <select id="curr_state" name="curr_state" required>
+                    <option value="">Select State/UT</option>
+                    <option>Andhra Pradesh</option>
+                    <option>Arunachal Pradesh</option>
+                    <option>Assam</option>
+                    <option>Bihar</option>
+                    <option>Chhattisgarh</option>
+                    <option>Goa</option>
+                    <option>Gujarat</option>
+                    <option>Haryana</option>
+                    <option>Himachal Pradesh</option>
+                    <option>Jharkhand</option>
+                    <option>Karnataka</option>
+                    <option>Kerala</option>
+                    <option>Madhya Pradesh</option>
+                    <option>Maharashtra</option>
+                    <option>Manipur</option>
+                    <option>Meghalaya</option>
+                    <option>Mizoram</option>
+                    <option>Nagaland</option>
+                    <option>Odisha</option>
+                    <option>Punjab</option>
+                    <option>Rajasthan</option>
+                    <option>Sikkim</option>
+                    <option>Tamil Nadu</option>
+                    <option>Telangana</option>
+                    <option>Tripura</option>
+                    <option>Uttar Pradesh</option>
+                    <option>Uttarakhand</option>
+                    <option>West Bengal</option>
+                    <option>Andaman and Nicobar Islands</option>
+                    <option>Chandigarh</option>
+                    <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                    <option>Delhi (National Capital Territory)</option>
+                    <option>Jammu and Kashmir</option>
+                    <option>Ladakh</option>
+                    <option>Lakshadweep</option>
+                    <option>Puducherry</option>
+                </select>
+
+                <label for="curr_district">District:</label>
+                <select id="curr_district" name="curr_district" required>
+                    <option value="">Select District</option>
+                </select>
+
+                <label for="curr_pincode">Pincode:</label>
+                <input type="text" id="curr_pincode" name="curr_pincode" pattern="[0-9]{6}" maxlength="6" required onkeypress="restrictToNumbers(event)">
+            </fieldset>
+
+            <!-- Navigation Buttons -->
+            <div class="form-navigation">
+                <button type="button" id="nextBtn" onclick="nextStep()" class="btn nav-btn">Next</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Candidate Contact -->
+        <div class="form-step" data-step="2">
+            <fieldset>
+                <legend>Candidate Contact</legend>
+                <label for="mobile_number">Registered Mobile Number:</label>
+                <input type="tel" id="mobile_number" name="mobile_number" pattern="[0-9]{10}" maxlength="10" required onkeypress="restrictToNumbers(event)">
+
+                <label for="alternate_mobile">Alternate Mobile Number:</label>
+                <input type="tel" id="alternate_mobile" name="alternate_mobile" pattern="[0-9]{10}" maxlength="10" onkeypress="restrictToNumbers(event)">
+
+                <label for="contact_email">Email:</label>
+                <input type="email" id="contact_email" name="email" required>
+            </fieldset>
+
+            <!-- Navigation Buttons -->
+            <div class="form-navigation">
+                <button type="button" id="prevBtn" onclick="prevStep()" class="btn nav-btn">Previous</button>
+                <button type="button" id="nextBtn" onclick="nextStep()" class="btn nav-btn">Next</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Education Qualification -->
+        <div class="form-step" data-step="3">
+            <fieldset>
+                <legend>Educational Qualifications</legend>
+                <div id="qualification_list">
+                    </div>
+                <button type="button" onclick="addQualification()">+ Add Qualification</button>
+                <small style="display: block; margin-top: 5px; color: #777; font-size: 0.9em;">
+                    Please add all your qualifications, starting from 10th.
+                </small>
+            </fieldset>
+
+            <!-- Navigation Buttons -->
+            <div class="form-navigation">
+                <button type="button" id="prevBtn" onclick="prevStep()" class="btn nav-btn">Previous</button>
+                <button type="button" id="nextBtn" onclick="nextStep()" class="btn nav-btn">Next</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Skills & Details -->
+        <div class="form-step" data-step="4">
+            <fieldset>
+                <legend>Your Skills</legend>
+                <label for="skill_input">Add Skill:</label>
+                <div>
+                    <input type="text" id="skill_input" placeholder="e.g., Python, MS Excel, Teamwork">
+                    <button type="button" onclick="addSkill()">Add Skill</button>
+                </div>
+                <div id="skill_list" class="skill-list-area">
+                </div>
+                <input type="hidden" id="skills_hidden" name="skills">
+                <small>Add all your skills one by one. This is critical for matching.</small>
+            </fieldset>
+
+            <fieldset>
+                <legend>Languages Known</legend>
+                <label for="language_input">Language:</label>
+                <input type="text" id="language_input" placeholder="e.g., English">
+
+                <label for="language_proficiency">Proficiency:</label>
+                <select id="language_proficiency">
+                    <option value="Basic">Basic</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Fluent">Fluent</option>
+                </select>
+
+                <button type="button" onclick="addLanguage()">Add Language</button>
+                <div id="language_list" class="skill-list-area">
+                </div>
+                <input type="hidden" id="languages_hidden" name="languages">
+                <small>Add languages you speak with your proficiency level.</small>
+            </fieldset>
+
+            <fieldset>
+                <legend>Upload Resume</legend>
+                <label for="resume_upload">Choose Resume File:</label>
+                <input type="file" id="resume_upload" name="resume_upload" accept=".pdf,.doc,.docx,.jpg" required>
+                <small>Upload your resume in PDF, DOC, DOCX, or JPG format.</small>
+            </fieldset>
+
+            <fieldset>
+                <legend>About Me (For Matching)</legend>
+                <label for="profile_text">Profile Summary / Resume Text:</label>
+                <textarea id="profile_text" name="profile_text" rows="8" required></textarea>
+                <div class="helper-text">This text is used for advanced matching. Paste your resume summary here. Include your projects, interests, and career goals.</div>
+            </fieldset>
+
+            <div class="form-navigation">
+                <button type="button" id="prevBtn" onclick="prevStep()" class="btn nav-btn">Previous</button>
+                <button type="submit" class="btn">Submit Profile</button>
+            </div>
+        </div>
+
+    </div>
+</form>
+
+<script>
+    // --- UTILITY FUNCTIONS ---
+
+    // Function to restrict date input to only calendar navigation
+    function restrictDateInput(event) {
+        // Allow calendar navigation keys but prevent text input
+        const allowedKeys = ['Backspace', 'Delete', 'Tab', 'Enter', 'Escape', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', '/', '-'];
+        if (!allowedKeys.includes(event.key)) {
+            event.preventDefault();
+            return false;
+        }
+    }
+
+    // Function to restrict input to numbers only
+    function restrictToNumbers(event) {
+        const allowedChars = /[0-9]/;
+        const key = event.key;
+        if (!allowedChars.test(key) && key !== 'Backspace' && key !== 'Delete' && key !== 'Tab' && key !== 'Enter') {
+            event.preventDefault();
+            return false;
+        }
+    }
+
+    // --- DATA MAPPINGS (Copied from post_internship.html) ---
+
+    const courseMapping = {
+        "10th": ["Not Applicable"],
+        "12th": ["Science", "Commerce", "Arts / Humanities"],
+        "ITI": ["ITI Fitter", "ITI Electrician", "ITI Welder", "ITI COPA (Computer Operator and Programming Assistant)", "ITI Plumber", "ITI Mechanic (Motor Vehicle)"],
+        "Diploma": ["Diploma in Computer Engineering", "Diploma in Mechanical Engineering", "Diploma in Civil Engineering", "Diploma in Electrical Engineering", "Diploma in Hotel Management", "Diploma in Pharmacy (D.Pharm)"],
+        "Graduation": [
+            "Computer Science Engineering", "Information Technology", "Mechanical Engineering", "Electronics & Communication Engineering", "Civil Engineering", "Electrical Engineering",
+            "BCA (Bachelor of Computer Applications)", "B.Sc. Computer Science", "B.Sc. Physics", "B.Sc. Chemistry",
+            "B.Com (Bachelor of Commerce)", "BBA (Bachelor of Business Administration)",
+            "B.A. English Literature", "B.A. History", "B.A. Economics", "B.A. Political Science"
+        ]
+    };
+
+    const specializationMapping = {
+        "Computer Science Engineering": ["Artificial Intelligence & Machine Learning", "Data Science", "Cybersecurity", "Cloud Computing", "General", "None"],
+        "Information Technology": ["Network Security", "Web Development", "General", "None"],
+        "Mechanical Engineering": ["Automobile Engineering", "Robotics & Automation", "Thermal Engineering", "Industrial Engineering", "General", "None"],
+        "Electronics & Communication Engineering": ["VLSI Design", "Embedded Systems", "Signal Processing", "General", "None"],
+        "Civil Engineering": ["Structural Engineering", "Transportation Engineering", "Environmental Engineering", "General", "None"],
+        "Electrical Engineering": ["Power Systems", "Control Systems", "General", "None"],
+        "BCA (Bachelor of Computer Applications)": ["Web Development", "Mobile App Development", "Database Management", "General", "None"],
+        "B.Sc. Computer Science": ["Data Analytics", "Software Engineering", "General", "None"],
+        "B.Sc. Physics": ["Astrophysics", "Quantum Mechanics", "Electronics", "General", "None"],
+        "B.Sc. Chemistry": ["Organic Chemistry", "Inorganic Chemistry", "Pharmaceutical Chemistry", "General", "None"],
+        "B.Com (Bachelor of Commerce)": ["Taxation", "Auditing and Assurance", "E-Commerce", "Finance", "General", "None"],
+        "BBA (Bachelor of Business Administration)": ["Finance", "Marketing", "Human Resource Management", "International Business", "General", "None"],
+        // ... (rest of the mappings) ...
+        "B.A. English Literature": ["General", "None"],
+        "B.A. History": ["General", "None"],
+        "B.A. Economics": ["General", "None"],
+        "B.A. Political Science": ["General", "None"],
+        "ITI Fitter": ["General"],
+        "ITI Electrician": ["General"],
+        "ITI Welder": ["General"],
+        "ITI COPA (Computer Operator and Programming Assistant)": ["General"],
+        "ITI Plumber": ["General"],
+        "ITI Mechanic (Motor Vehicle)": ["General"],
+        "Diploma in Computer Engineering": ["General", "None"],
+        "Diploma in Mechanical Engineering": ["General", "None"],
+        "Diploma in Civil Engineering": ["General", "None"],
+        "Diploma in Electrical Engineering": ["General", "None"],
+        "Diploma in Hotel Management": ["Food Production", "Front Office", "Housekeeping", "None"],
+        "Diploma in Pharmacy (D.Pharm)": ["General", "None"],
+        "Science": ["None"],
+        "Commerce": ["None"],
+        "Arts / Humanities": ["None"],
+        "Not Applicable": ["Not Applicable"]
+    };
+
+    const districtMapping = {
+        // ... (All district mappings) ...
+        "Andaman and Nicobar Islands": ["Nicobar", "North and Middle Andaman", "South Andaman"],
+        "Andhra Pradesh": ["Alluri Sitharama Raju", "Anakapalli", "Anantapur", "Annamayya", "Bapatla", "Chittoor", "East Godavari", "Eluru", "Guntur", "Kakinada", "Konaseema", "Krishna", "Kurnool", "Nandyal", "NTR", "Palnadu", "Parvathipuram Manyam", "Prakasam", "Sri Potti Sriramulu Nellore", "Sri Sathya Sai", "Srikakulam", "Tirupati", "Visakhapatnam", "Vizianagaram", "West Godavari", "YSR"],
+        "Arunachal Pradesh": ["Anjaw", "Changlang", "Dibang Valley", "East Kameng", "East Siang", "Kamle", "Kra Daadi", "Kurung Kumey", "Lepa-Rada", "Lohit", "Longding", "Lower Dibang Valley", "Lower Siang", "Lower Subansiri", "Namsai", "Pakke-Kessang", "Papum Pare", "Shi-Yomi", "Siang", "Tawang", "Tirap", "Upper Siang", "Upper Subansiri", "West Kameng", "West Siang"],
+        "Assam": ["Bajali", "Baksa", "Barpeta", "Biswanath", "Bongaigaon", "Cachar", "Charaideo", "Chirang", "Darrang", "Dhemaji", "Dhubri", "Dibrugarh", "Dima Hasao", "Goalpara", "Golaghat", "Hailakandi", "Hojai", "Jorhat", "Kamrup", "Kamrup Metropolitan", "Karbi Anglong", "Karimganj", "Kokrajhar", "Lakhimpur", "Majuli", "Morigaon", "Nagaon", "Nalbari", "Sivasagar", "Sonitpur", "South Salmara-Mankachar", "Tamulpur", "Tinsukia", "Udalguri", "West Karbi Anglong"],
+        "Bihar": ["Araria", "Arwal", "Aurangabad", "Banka", "Begusarai", "Bhagalpur", "Bhojpur", "Buxar", "Darbhanga", "East Champaran (Motihari)", "Gaya", "Gopalganj", "Jamui", "Jehanabad", "Kaimur (Bhabua)", "Katihar", "Khagaria", "Kishanganj", "Lakhisarai", "Madhepura", "Madhubani", "Munger (Monghyr)", "Muzaffarpur", "Nalanda", "Nawada", "Patna", "Purnia (Purnea)", "Rohtas", "Saharsa", "Samastipur", "Saran", "Sheikhpura", "Sheohar", "Sitamarhi", "Siwan", "Supaul", "Vaishali", "West Champaran"],
+        "Chandigarh": ["Chandigarh"],
+        "Chhattisgarh": ["Balod", "Baloda Bazar", "Balrampur", "Bastar", "Bemetara", "Bijapur", "Bilaspur", "Dantewada (South Bastar)", "Dhamtari", "Durg", "Gariaband", "Gaurela-Pendra-Marwahi", "Janjgir-Champa", "Jashpur", "Kabirdham (Kawardha)", "Kanker (North Bastar)", "Khairagarh-Chhuikhadan-Gandai", "Kondagaon", "Korba", "Koriya", "Mahasamund", "Manendragarh-Chirmiri-Bharatpur", "Mohla-Manpur-Ambagarh Chowki", "Mungeli", "Narayanpur", "Raigarh", "Raipur", "Rajnandgaon", "Sakti", "Sarangarh-Bilaigarh", "Sukma", "Surajpur", "Surguja"],
+        "Dadra and Nagar Haveli and Daman and Diu": ["Daman", "Diu", "Dadra and Nagar Haveli"],
+        "Delhi (National Capital Territory)": ["Central Delhi", "East Delhi", "New Delhi", "North Delhi", "North East Delhi", "North West Delhi", "Shahdara", "South Delhi", "South East Delhi", "South West Delhi", "West Delhi"],
+        "Goa": ["North Goa", "South Goa"],
+        "Gujarat": ["Ahmedabad", "Amreli", "Anand", "Aravalli", "Banaskantha (Palanpur)", "Bharuch", "Bhavnagar", "Botad", "Chhota Udepur", "Dahod", "Dang (Ahwa)", "Devbhoomi Dwarka", "Gandhinagar", "Gir Somnath", "Jamnagar", "Junagadh", "Kheda (Nadiad)", "Kutch", "Mahisagar", "Mehsana", "Morbi", "Narmada (Rajpipla)", "Navsari", "Panchmahal (Godhra)", "Patan", "Porbandar", "Rajkot", "Sabarkantha (Himmatnagar)", "Surat", "Surendranagar", "Tapi (Vyara)", "Vadodara", "Valsad"],
+        "Haryana": ["Ambala", "Bhiwani", "Charkhi Dadri", "Faridabad", "Fatehabad", "Gurugram (Gurgaon)", "Hisar", "Jhajjar", "Jind", "Kaithal", "Karnal", "Kurukshetra", "Mahendragarh", "Nuh", "Palwal", "Panchkula", "Panipat", "Rewari", "Rohtak", "Sirsa", "Sonipat", "Yamunanagar"],
+        "Himachal Pradesh": ["Bilaspur", "Chamba", "Hamirpur", "Kangra", "Kinnaur", "Kullu", "Lahaul & Spiti", "Mandi", "Shimla", "Sirmaur (Sirmour)", "Solan", "Una"],
+        "Jammu and Kashmir": ["Anantnag", "Bandipora", "Baramulla", "Budgam", "Doda", "Ganderbal", "Jammu", "Kathua", "Kishtwar", "Kulgam", "Kupwara", "Poonch", "Pulwama", "Rajouri", "Ramban", "Reasi", "Samba", "Shopian", "Srinagar", "Udhampur"],
+        "Jharkhand": ["Bokaro", "Chatra", "Deoghar", "Dhanbad", "Dumka", "East Singhbhum", "Garhwa", "Giridih", "Godda", "Gumla", "Hazaribag", "Jamtara", "Khunti", "Koderma", "Latehar", "Lohardaga", "Pakur", "Palamu", "Ramgarh", "Ranchi", "Sahebganj", "Seraikela-Kharsawan", "Simdega", "West Singhbhum"],
+        "Karnataka": ["Bagalkot", "Ballari (Bellary)", "Belagavi (Belgaum)", "Bengaluru (Bangalore) Rural", "Bengaluru (Bangalore) Urban", "Bidar", "Chamarajanagar", "Chikkaballapur", "Chikkamagaluru (Chikmagalur)", "Chitradurga", "Dakshina Kannada", "Davangere", "Dharwad", "Gadag", "Hassan", "Haveri", "Kalaburagi (Gulbarga)", "Kodagu", "Kolar", "Koppal", "Mandya", "Mysuru (Mysore)", "Raichur", "Ramanagara", "Shivamogga (Shimoga)", "Tumakuru (Tumkur)", "Udupi", "Uttara Kannada (Karwar)", "Vijayapura (Bijapur)", "Vijayanagara", "Yadgir"],
+        "Kerala": ["Alappuzha", "Ernakulam", "Idukki", "Kannur", "Kasaragod", "Kollam", "Kottayam", "Kozhikode", "Malappuram", "Palakkad", "Pathanamthitta", "Thiruvananthapuram", "Thrissur", "Wayanad"],
+        "Ladakh": ["Kargil", "Leh"],
+        "Lakshadweep": ["Lakshadweep"],
+        "Madhya Pradesh": ["Agar Malwa", "Alirajpur", "Anuppur", "Ashoknagar", "Balaghat", "Barwani", "Betul", "Bhind", "Bhopal", "Burhanpur", "Chhatarpur", "Chhindwara", "Damoh", "Datia", "Dewas", "Dhar", "Dindori", "Guna", "Gwalior", "Harda", "Indore", "Jabalpur", "Jhabua", "Katni", "Khandwa", "Khargone", "Mandla", "Mandsaur", "Morena", "Narmadapuram", "Narsinghpur", "Neemuch", "Niwari", "Panna", "Raisen", "Rajgarh", "Ratlam", "Rewa", "Sagar", "Satna", "Sehore", "Seoni", "Shahdol", "Shajapur", "Sheopur", "Shivpuri", "Sidhi", "Singrauli", "Tikamgarh", "Ujjain", "Umaria", "Vidisha"],
+        "Maharashtra": ["Ahmednagar", "Akola", "Amravati", "Aurangabad (Chhatrapati Sambhaji Nagar)", "Beed", "Bhandara", "Buldhana", "Chandrapur", "Dhule", "Gadchiroli", "Gondia", "Hingoli", "Jalgaon", "Jalna", "Kolhapur", "Latur", "Mumbai City", "Mumbai Suburban", "Nagpur", "Nanded", "Nandurbar", "Nashik", "Osmanabad (Dharashiv)", "Palghar", "Parbhani", "Pune", "Raigad", "Ratnagiri", "Sangli", "Satara", "Sindhudurg", "Solapur", "Thane", "Wardha", "Washim", "Yavatmal"],
+        "Manipur": ["Bishnupur", "Chandel", "Churachandpur", "Imphal East", "Imphal West", "Jiribam", "Kakching", "Kamjong", "Kangpokpi", "Noney", "Pherzawl", "Senapati", "Tamenglong", "Tengnoupal", "Thoubal", "Ukhrul"],
+        "Meghalaya": ["East Garo Hills", "East Jaintia Hills", "East Khasi Hills", "Eastern West Khasi Hills", "North Garo Hills", "Ri-Bhoi", "South Garo Hills", "South West Garo Hills", "South West Khasi Hills", "West Garo Hills", "West Jaintia Hills", "West Khasi Hills"],
+        "Mizoram": ["Aizawl", "Champhai", "Hnahthial", "Khawzawl", "Kolasib", "Lawngtlai", "Lunglei", "Mamit", "Saiha", "Saitual", "Serchhip"],
+        "Nagaland": ["Chümoukedima", "Dimapur", "Kiphire", "Kohima", "Longleng", "Mokokchung", "Mon", "Niuland", "Noklak", "Peren", "Phek", "Shamator", "Tseminyü", "Tuensang", "Wokha", "Zunheboto"],
+        "Odisha": ["Angul", "Balangir", "Balasore", "Bargarh", "Bhadrak", "Boudh", "Cuttack", "Deogarh", "Dhenkanal", "Gajapati", "Ganjam", "Jagatsinghpur", "Jajpur", "Jharsuguda", "Kalahandi", "Kandhamal", "Kendrapara", "Kendujhar (Keonjhar)", "Khordha", "Koraput", "Malkangiri", "Mayurbhanj", "Nabarangpur", "Nayagarh", "Nuapada", "Puri", "Rayagada", "Sambalpur", "Sonepur", "Sundargarh"],
+        "Puducherry": ["Karaikal", "Mahe", "Puducherry", "Yanam"],
+        "Punjab": ["Amritsar", "Barnala", "Bathinda", "Faridkot", "Fatehgarh Sahib", "Fazilka", "Ferozepur", "Gurdaspur", "Hoshiarpur", "Jalandhar", "Kapurthala", "Ludhiana", "Malerkotla", "Mansa", "Moga", "Muktsar", "Pathankot", "Patiala", "Rupnagar (Ropar)", "Sahibzada Ajit Singh Nagar (Mohali)", "Sangrur", "Shaheed Bhagat Singh Nagar (Nawanshahr)", "Sri Muktsar Sahib", "Tarn Taran"],
+        "Rajasthan": ["Ajmer", "Alwar", "Banswara", "Baran", "Barmer", "Bharatpur", "Bhilwara", "Bikaner", "Bundi", "Chittorgarh", "Churu", "Dausa", "Dholpur", "Dungarpur", "Hanumangarh", "Jaipur", "Jaisalmer", "Jalore", "Jhalawar", "Jhunjhunu", "Jodhpur", "Karauli", "Kota", "Nagaur", "Pali", "Pratapgarh", "Rajsamand", "Sawai Madhopur", "Sikar", "Sirohi", "Sri Ganganagar", "Tonk", "Udaipur"],
+        "Sikkim": ["Gangtok", "Gyalshing", "Mangan", "Namchi", "Pakyong", "Soreng"],
+        "Tamil Nadu": ["Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore", "Dharmapuri", "Dindigul", "Erode", "Kallakurichi", "Kanchipuram", "Kanyakumari", "Karur", "Krishnagiri", "Madurai", "Mayiladuthurai", "Nagapattinam", "Namakkal", "Nilgiris", "Perambalur", "Pudukkottai", "Ramanathapuram", "Ranipet", "Salem", "Sivaganga", "Tenkasi", "Thanjavur", "Theni", "Thoothukudi (Tuticorin)", "Tiruchirappalli (Trichy)", "Tirunelveli", "Tirupathur", "Tiruppur", "Tiruvallur", "Tiruvannamalai", "Tiruvarur", "Vellore", "Viluppuram", "Virudhunagar"],
+        "Telangana": ["Adilabad", "Bhadradri Kothagudem", "Hanumakonda", "Hyderabad", "Jagtial", "Jangaon", "Jayashankar Bhupally", "Jogulamba Gadwal", "Kamareddy", "Karimnagar", "Khammam", "Komaram Bheem Asifabad", "Mahabubabad", "Mahabubnagar", "Mancherial", "Medak", "Medchal–Malkajgiri", "Mulugu", "Nagarkurnool", "Nalgonda", "Narayanpet", "Nirmal", "Nizamabad", "Peddapalli", "Rajanna Sircilla", "Rangareddy", "Sangareddy", "Siddipet", "Suryapet", "Vikarabad", "Wanaparthy", "Warangal", "Yadadri Bhuvanagiri"],
+        "Tripura": ["Dhalai", "Gomati", "Khowai", "North Tripura", "Sepahijala", "South Tripura", "Unakoti", "West Tripura"],
+        "Uttar Pradesh": ["Agra", "Aligarh", "Ambedkar Nagar", "Amethi (Chatrapati Sahuji Mahraj Nagar)", "Amroha (J.P. Nagar)", "Auraiya", "Ayodhya (Faizabad)", "Azamgarh", "Baghpat", "Bahraich", "Ballia", "Balrampur", "Banda", "Barabanki", "Bareilly", "Basti", "Bijnor", "Budaun", "Bulandshahr", "Chandauli", "Chitrakoot", "Deoria", "Etah", "Etawah", "Farrukhabad", "Fatehpur", "Firozabad", "Gautam Buddh Nagar", "Ghaziabad", "Ghazipur", "Gonda", "Gorakhpur", "Hamirpur", "Hapur (Panchsheel Nagar)", "Hardoi", "Hathras (Mahamaya Nagar)", "Jalaun", "Jaunpur", "Jhansi", "Kannauj", "Kanpur Dehat", "Kanpur Nagar", "Kasganj (Kanshiram Nagar)", "Kaushambi", "Kheri", "Kushinagar (Padrauna)", "Lalitpur", "Lucknow", "Maharajganj", "Mahoba", "Mainpuri", "Mathura", "Mau", "Meerut", "Mirzapur", "Moradabad", "Muzaffarnagar", "Pilibhit", "Pratapgarh", "Prayagraj (Allahabad)", "Raebareli", "Rampur", "Saharanpur", "Sambhal (Bhim Nagar)", "Sant Kabir Nagar", "Shahjahanpur", "Shamli", "Shravasti", "Siddharthnagar", "Sitapur", "Sonbhadra", "Sultanpur", "Unnao", "Varanasi"],
+        "Uttarakhand": ["Almora", "Bageshwar", "Chamoli", "Champawat", "Dehradun", "Haridwar", "Nainital", "Pauri Garhwal", "Pithoragarh", "Rudraprayag", "Tehri Garhwal", "Udham Singh Nagar", "Uttarkashi"],
+        "West Bengal": ["Alipurduar", "Bankura", "Birbhum", "Cooch Behar", "Dakshin Dinajpur (South Dinajpur)", "Darjeeling", "Hooghly", "Howrah", "Jalpaiguri", "Jhargram", "Kalimpong", "Kolkata", "Malda", "Murshidabad", "Nadia", "North 24 Parganas", "Paschim Medininipur (West Medinipur)", "Paschim (West) Bardhaman", "Purba Medininipur (East Medinipur)", "Purba (East) Bardhaman", "Purulia", "South 24 Parganas", "Uttar Dinajpur (North Dinajpur)"]
+    };
+
+    // --- SCRIPT LOGIC ---
+
+    // Skill management
+    const skills = [];
+    function addSkill() {
+        const input = document.getElementById('skill_input');
+        const skill = input.value.trim();
+        if (!skill) { alert('Please enter a skill'); return; }
+        if (skills.includes(skill)) { alert('This skill is already added'); return; }
+        skills.push(skill);
+        updateSkillDisplay();
+        input.value = '';
+    }
+    function removeSkill(skill) {
+        const index = skills.indexOf(skill);
+        if (index > -1) { skills.splice(index, 1); }
+        updateSkillDisplay();
+    }
+    function updateSkillDisplay() {
+        const listDiv = document.getElementById('skill_list');
+        listDiv.innerHTML = '';
+        skills.forEach(s => {
+            const skillTag = document.createElement('div');
+            skillTag.className = 'skill-tag';
+            skillTag.innerHTML = `<span>${s}</span><button type="button" onclick="removeSkill('${s}')">×</button>`;
+            listDiv.appendChild(skillTag);
+        });
+        document.getElementById('skills_hidden').value = skills.join(', ');
+    }
+
+    // Qualification management
+    // This counter is now ONLY for creating unique IDs. It should never be reset.
+    let qualificationCounter = 0;
+
+    function addQualification() {
+        const listDiv = document.getElementById('qualification_list');
+        // Use the counter for unique IDs
+        const itemId = `qual_item_${qualificationCounter}`;
+        const itemDiv = document.createElement('div');
+        itemDiv.id = itemId;
+        itemDiv.className = 'qualification-item-box'; 
+
+        // Define the HTML structure for the new qualification block
+        // The <strong> tag is now empty, as renumberQualifications() will fill it
+        itemDiv.innerHTML = `
+            <div class="qual-header">
+                <strong></strong> 
+                <button type="button" onclick="removeQualification('${itemId}')" class="remove-btn">Remove</button>
+            </div>
+            
+            <label for="qualification_level_${qualificationCounter}">Qualification:</label>
+            <select id="qualification_level_${qualificationCounter}" name="qualification_level[]" required>
+                <option value="">Select Qualification</option>
+                <option value="10th">10th Pass</option>
+                <option value="12th">12th Pass</option>
+                <option value="ITI">ITI</option>
+                <option value="Diploma">Diploma</option>
+                <option value="Graduation">Graduation</option>
+            </select>
+
+            <label for="course_${qualificationCounter}">Course:</label>
+            <select id="course_${qualificationCounter}" name="course[]">
+                <option value="">Select Course</option>
+            </select>
+
+            <label for="specialization_${qualificationCounter}">Specialization:</label>
+            <select id="specialization_${qualificationCounter}" name="specialization[]">
+                <option value="">Select Specialization</option>
+            </select>
+
+            <label for="status_${qualificationCounter}">Status:</label>
+            <select id="status_${qualificationCounter}" name="status[]" required>
+                <option value="Completed">Completed</option>
+                <option value="Pursuing">Pursuing</option>
+            </select>
+
+            <label for="score_type_${qualificationCounter}">Score Type:</label>
+            <select id="score_type_${qualificationCounter}" name="score_type[]">
+                <option value="">Select Score Type</option>
+                <option value="percentage">Percentage</option>
+                <option value="cgpa">CGPA</option>
+            </select>
+
+            <label for="score_value_${qualificationCounter}">Score Value:</label>
+            <input type="number" id="score_value_${qualificationCounter}" name="score_value[]" step="0.01" min="0" max="100" placeholder="e.g., 75.5 or 8.2">
+        `;
+        
+        listDiv.appendChild(itemDiv);
+
+        // --- Attach event listeners to the new dynamic elements ---
+        const qualSelect = document.getElementById(`qualification_level_${qualificationCounter}`);
+        const courseSelect = document.getElementById(`course_${qualificationCounter}`);
+        const specSelect = document.getElementById(`specialization_${qualificationCounter}`);
+        const scoreTypeSelect = document.getElementById(`score_type_${qualificationCounter}`);
+        const scoreValueInput = document.getElementById(`score_value_${qualificationCounter}`);
+
+        // 1. Qualification -> Course
+        qualSelect.addEventListener('change', function() {
+            const qual = this.value;
+            courseSelect.innerHTML = '<option value="">Select Course</option>';
+            if (qual && courseMapping[qual]) {
+                courseMapping[qual].forEach(course => {
+                    courseSelect.innerHTML += `<option value="${course}">${course}</option>`;
+                });
+            }
+            specSelect.innerHTML = '<option value="">Select Specialization</option>';
+        });
+
+        // 2. Course -> Specialization
+        courseSelect.addEventListener('change', function() {
+            const course = this.value;
+            specSelect.innerHTML = '<option value="">Select Specialization</option>';
+            if (course && specializationMapping[course]) {
+                specializationMapping[course].forEach(spec => {
+                    specSelect.innerHTML += `<option value="${spec}">${spec}</option>`;
+                });
+            } else if (course) {
+                specSelect.innerHTML += '<option value="None">None</option>';
+            }
+        });
+
+        // 3. Score Validation
+        scoreTypeSelect.addEventListener('change', function() {
+            if (this.value === 'percentage') {
+                scoreValueInput.max = 100;
+            } else if (this.value === 'cgpa') {
+                scoreValueInput.max = 10;
+            } else {
+                scoreValueInput.max = 100;
+            }
+            scoreValueInput.value = ''; 
+        });
+
+        scoreValueInput.addEventListener('input', function() {
+            const type = scoreTypeSelect.value;
+            let max = 100;
+            if (type === 'cgpa') max = 10;
+            if (parseFloat(this.value) > max) this.value = max;
+            if (parseFloat(this.value) < 0) this.value = 0;
+        });
+        
+        qualificationCounter++; // Increment unique ID counter
+        
+        // **NEW:** Renumber all items after adding a new one
+        renumberQualifications();
+    }
+
+    function removeQualification(itemId) {
+        const itemDiv = document.getElementById(itemId);
+        if (itemDiv) {
+            itemDiv.remove();
+        }
+        // **NEW:** Renumber all remaining items after removing one
+        renumberQualifications();
+    }
+
+    /**
+     * **NEW FUNCTION**
+     * Finds all qualification blocks and updates their display text to be in sequential order.
+     */
+    function renumberQualifications() {
+        const listDiv = document.getElementById('qualification_list');
+        const allQuals = listDiv.querySelectorAll('.qualification-item-box');
+        
+        allQuals.forEach((qualDiv, index) => {
+            const header = qualDiv.querySelector('.qual-header strong');
+            if (header) {
+                header.textContent = `Qualification Entry ${index + 1}`;
+            }
+        });
+    }
+
+
+    // --- MULTI-STEP WIZARD FUNCTIONALITY ---
+
+    let currentStep = 1;
+    const totalSteps = 4;
+
+    // Language management
+    const languages = [];
+
+    function addLanguage() {
+        const languageInput = document.getElementById('language_input');
+        const proficiencySelect = document.getElementById('language_proficiency');
+        const language = languageInput.value.trim();
+        const proficiency = proficiencySelect.value;
+
+        if (!language) {
+            alert('Please enter a language');
+            return;
+        }
+
+        if (languages.some(lang => lang.name === language)) {
+            alert('This language is already added');
+            return;
+        }
+
+        languages.push({ name: language, proficiency: proficiency });
+
+        // Create language tag
+        const listDiv = document.getElementById('language_list');
+        const languageTag = document.createElement('div');
+        languageTag.className = 'language-tag';
+        languageTag.innerHTML = `
+            <span>${language} (${proficiency})</span>
+            <button type="button" onclick="removeLanguage('${language}')">×</button>
+        `;
+        listDiv.appendChild(languageTag);
+
+        // Update hidden input
+        updateLanguagesHidden();
+
+        // Clear inputs
+        languageInput.value = '';
+        proficiencySelect.value = 'Basic';
+    }
+
+    function removeLanguage(language) {
+        const index = languages.findIndex(lang => lang.name === language);
+        if (index > -1) {
+            languages.splice(index, 1);
+        }
+
+        // Update hidden input and refresh display
+        updateLanguagesHidden();
+        refreshLanguageDisplay();
+    }
+
+    function updateLanguagesHidden() {
+        const languagesString = languages.map(lang => `${lang.name}:${lang.proficiency}`).join(';');
+        document.getElementById('languages_hidden').value = languagesString;
+    }
+
+    function refreshLanguageDisplay() {
+        const listDiv = document.getElementById('language_list');
+        listDiv.innerHTML = '';
+
+        languages.forEach(lang => {
+            const languageTag = document.createElement('div');
+            languageTag.className = 'language-tag';
+            languageTag.innerHTML = `
+                <span>${lang.name} (${lang.proficiency})</span>
+                <button type="button" onclick="removeLanguage('${lang.name}')">×</button>
+            `;
+            listDiv.appendChild(languageTag);
+        });
+    }
+
+    // Allow Enter key to add language (only on step 4)
+    document.addEventListener('keydown', function(e) {
+        if (currentStep === 4 && e.key === 'Enter' && e.target.id === 'language_input') {
+            e.preventDefault();
+            addLanguage();
+        }
+    });
+
+    // Address copying functionality
+    function copyPermanentAddress() {
+        const sameAddressCheckbox = document.getElementById('same_address');
+
+        if (sameAddressCheckbox.checked) {
+            // Disable current address fields IMMEDIATELY when checkbox is checked
+            toggleCurrentAddressFields(true);
+
+            // Copy values from permanent to current
+            document.getElementById('curr_address_line1').value = document.getElementById('perm_address_line1').value;
+            document.getElementById('curr_address_line2').value = document.getElementById('perm_address_line2').value;
+            document.getElementById('curr_state').value = document.getElementById('perm_state').value;
+
+            // Trigger district update for current address
+            updateDistrictOptions('curr_state', 'curr_district');
+
+            // Delay to ensure districts are populated before setting
+            setTimeout(() => {
+                document.getElementById('curr_district').value = document.getElementById('perm_district').value;
+                document.getElementById('curr_pincode').value = document.getElementById('perm_pincode').value;
+            }, 100);
+        } else {
+            // Clear and re-enable current address fields
+            document.getElementById('curr_address_line1').value = '';
+            document.getElementById('curr_address_line2').value = '';
+            document.getElementById('curr_state').value = '';
+            document.getElementById('curr_district').innerHTML = '<option value="">Select District</option>';
+            document.getElementById('curr_pincode').value = '';
+
+            toggleCurrentAddressFields(false);
+        }
+    }
+
+    function toggleCurrentAddressFields(disabled) {
+        const fields = ['curr_address_line1', 'curr_address_line2', 'curr_state', 'curr_district', 'curr_pincode'];
+        fields.forEach(fieldId => {
+            const field = document.getElementById(fieldId);
+            field.disabled = disabled;
+            field.style.opacity = disabled ? '0.5' : '1';
+        });
+    }
+
+    function updateDistrictOptions(stateSelectId, districtSelectId) {
+        const stateSelect = document.getElementById(stateSelectId);
+        const districtSelect = document.getElementById(districtSelectId);
+        const state = stateSelect.value;
+
+        districtSelect.innerHTML = '<option value="">Select District</option>';
+
+        if (state && districtMapping[state]) {
+            districtMapping[state].forEach(district => {
+                districtSelect.innerHTML += `<option value="${district}">${district}</option>`;
+            });
+        }
+    }
+
+    // Wizard navigation functions
+    function showStep(step) {
+        // Hide all steps
+        document.querySelectorAll('.form-step').forEach(stepDiv => {
+            stepDiv.classList.remove('active');
+        });
+
+        // Show current step
+        document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
+
+        // Update progress bar
+        updateProgressBar(step);
+
+        // Update navigation buttons
+        updateNavigationButtons(step);
+
+        currentStep = step;
+
+        // Initialize step-specific functionality
+        if (step === 1) {
+            // Initialize address dropdowns
+            initializeAddressDropdowns();
+        }
+    }
+
+    function updateProgressBar(step) {
+        document.querySelectorAll('.progress-bar .step').forEach((stepEl, index) => {
+            stepEl.classList.remove('active', 'completed');
+
+            const stepNumber = index + 1;
+            if (stepNumber < step) {
+                stepEl.classList.add('completed');
+            } else if (stepNumber === step) {
+                stepEl.classList.add('active');
+            }
+        });
+    }
+
+    function updateNavigationButtons(step) {
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        // Show prev button only if not on first step
+        prevBtn.style.display = step === 1 ? 'none' : 'inline-block';
+
+        if (step === totalSteps) {
+            nextBtn.style.display = 'none'; // Hide next on final step, submit button is there
+        } else {
+            nextBtn.style.display = 'inline-block';
+            nextBtn.textContent = 'Next';
+        }
+    }
+
+    function nextStep() {
+        if (!validateStep(currentStep)) {
+            return;
+        }
+
+        if (currentStep < totalSteps) {
+            showStep(currentStep + 1);
+        }
+    }
+
+    function prevStep() {
+        if (currentStep > 1) {
+            showStep(currentStep - 1);
+        }
+    }
+
+    function validateStep(step) {
+        clearErrors();
+
+        switch (step) {
+            case 1:
+                // Personal & Address validation
+                const requiredFields1 = [
+                    'first_name', 'last_name', 'date_of_birth', 'gender',
+                    'father_first_name', 'father_last_name',
+                    'perm_address_line1', 'perm_state', 'perm_district', 'perm_pincode',
+                    'curr_address_line1', 'curr_state', 'curr_district', 'curr_pincode'
+                ];
+
+                let categorySelected = false;
+                document.querySelectorAll('input[name="category"]').forEach(radio => {
+                    if (radio.checked) categorySelected = true;
+                });
+
+                if (!categorySelected) {
+                    showError('Please select a category');
+                    return false;
+                }
+
+                for (const fieldId of requiredFields1) {
+                    if (!document.getElementById(fieldId).value.trim()) {
+                        showError(`Please fill out all required fields in step ${step}`);
+                        return false;
+                    }
+                }
+                break;
+
+            case 2:
+                // Contact validation
+                const mobilePattern = /^[0-9]{10}$/;
+                const mobile = document.getElementById('mobile_number').value;
+                const email = document.getElementById('contact_email').value;
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!mobilePattern.test(mobile)) {
+                    showError('Please enter a valid 10-digit mobile number');
+                    return false;
+                }
+
+                if (!emailPattern.test(email)) {
+                    showError('Please enter a valid email address');
+                    return false;
+                }
+                break;
+
+            case 3:
+                // Education validation - currently no required fields
+                break;
+
+            case 4:
+                // Skills & Details validation
+                if (skills.length === 0) {
+                    showError('Please add at least one skill');
+                    return false;
+                }
+
+                if (!document.getElementById('profile_text').value.trim()) {
+                    showError('Please provide a profile summary');
+                    return false;
+                }
+
+                if (!document.getElementById('resume_upload').files[0]) {
+                    showError('Please upload your resume');
+                    return false;
+                }
+                break;
+        }
+
+        return true;
+    }
+
+    function showError(message) {
+        alert(message);
+    }
+
+    function clearErrors() {
+        // Clear any previous error states
+    }
+
+    function initializeAddressDropdowns() {
+        // Add event listeners for permanent address
+        document.getElementById('perm_state').addEventListener('change', function() {
+            updateDistrictOptions('perm_state', 'perm_district');
+        });
+
+        // Add event listeners for current address
+        document.getElementById('curr_state').addEventListener('change', function() {
+            updateDistrictOptions('curr_state', 'curr_district');
+        });
+    }
+
+    // --- INITIALIZE WIZARD ---
+    document.addEventListener('DOMContentLoaded', function() {
+        // Start with step 1
+        showStep(1);
+
+        // Initialize existing functionality
+        initializeAddressDropdowns();
+        addQualification();
+
+        // Skill input Enter key handler
+        document.getElementById('skill_input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addSkill();
+            }
+        });
+    });
+</script>
+
+<style>
+    /* Multi-step wizard styles */
+    .progress-bar {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 30px;
+        background-color: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .progress-bar .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0 15px;
+        opacity: 0.5;
+    }
+
+    .progress-bar .step.active {
+        opacity: 1;
+    }
+
+    .progress-bar .step.completed {
+        opacity: 1;
+        color: #28a745;
+    }
+
+    .step-number {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #007bff;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .progress-bar .step.completed .step-number {
+        background-color: #28a745;
+    }
+
+    .step-label {
+        font-size: 0.9em;
+        text-align: center;
+        color: #333;
+    }
+
+    .form-navigation {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin: 30px 0 20px 0;
+    }
+
+    .nav-btn {
+        min-width: 100px;
+    }
+
+    .form-steps > .form-step {
+        display: none;
+    }
+
+    .form-steps > .form-step.active {
+        display: block;
+    }
+
+    .qualification-item-box {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 15px;
+        background-color: #f9f9f9;
+    }
+    .qual-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+    }
+    .qual-header strong {
+        font-size: 1.1em;
+    }
+    .remove-btn {
+        background-color: #e74c3c;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.9em;
+    }
+    .remove-btn:hover {
+        background-color: #c0392b;
+    }
+
+    .language-tag {
+        display: inline-block;
+        background-color: #17a2b8;
+        color: white;
+        padding: 5px 10px;
+        margin: 5px;
+        border-radius: 15px;
+        font-size: 0.9em;
+    }
+    .language-tag button {
+        background: none;
+        border: none;
+        color: white;
+        margin-left: 5px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    /* Consistent field spacing */
+    fieldset input,
+    fieldset select,
+    fieldset textarea {
+        margin-bottom: 15px;
+    }
+
+    fieldset label {
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    fieldset > label:last-child,
+    fieldset label[for] {
+        margin-bottom: 8px;
+    }
+
+    fieldset > div {
+        margin-bottom: 15px;
+    }
+</style>
+{% endblock %}

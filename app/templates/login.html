@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Test Page: Select a Candidate Profile</h1>
+<p>Choose a test candidate profile to view personalized recommendations.</p>
+<form method="POST" action="{{ url_for('main.demo_login') }}">
+    <fieldset>
+        <legend>Candidate Selection</legend>
+        <label for="candidate_id">Select Candidate:</label>
+        <select name="candidate_id" id="candidate_id" required>
+            {% for candidate in candidates %}
+            <option value="{{ candidate.id }}">{{ candidate.name }} ({{ candidate.email }})</option>
+            {% endfor %}
+        </select>
+    </fieldset>
+    <button type="submit" class="btn">Login as this Candidate</button>
+</form>
+{% endblock %}

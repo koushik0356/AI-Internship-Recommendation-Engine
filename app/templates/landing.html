@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 style="text-align: center;">AI Internship Recommendation Engine (Prototype)</h1>
+<p style="text-align: center; margin-bottom: 30px;">Explore personalized internship recommendations powered by Machine Learning.</p>
+<div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+    <a href="{{ url_for('main.post_internship') }}" class="btn" style="text-align: center;">Post a New Internship</a>
+    <a href="{{ url_for('main.create_profile') }}" class="btn" style="text-align: center;">Create a New Candidate Profile</a>
+    <a href="{{ url_for('main.demo') }}" class="btn" style="text-align: center;">Test Page (Login)</a>
+</div>
+{% endblock %}
